@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Wajib Study Guide — Unit 1 & Unit 2</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #2563eb;
+      --secondary: #0f766e;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --success: #15803d;
+      --danger: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header & Navigation */
+    header {
+      background-color: var(--primary);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.85rem 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .nav-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      border-color: #ffffff;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1100px;
+      margin: 1.8rem auto;
+      padding: 0 1.2rem 3rem;
+    }
+
+    .tab-section {
+      display: none;
+    }
+
+    .tab-section.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      padding: 2.2rem 1.8rem;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(30, 58, 138, 0.2);
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero h1 {
+      font-size: 1.9rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero p {
+      max-width: 750px;
+      opacity: 0.95;
+      margin-bottom: 1.3rem;
+    }
+
+    .identity-box {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+      align-items: center;
+    }
+
+    .identity-item strong {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      opacity: 0.85;
+    }
+
+    .identity-item span {
+      font-size: 1.02rem;
+      font-weight: 600;
+    }
+
+    .edit-identity-btn {
+      background: #ffffff;
+      color: var(--primary);
+      border: none;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      margin-top: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .edit-identity-btn:hover {
+      background: #e2e8f0;
+    }
+
+    /* Interactive Edit Form inside Hero */
+    #edit-identity-panel {
+      display: none;
+      background: #ffffff;
+      color: var(--text);
+      padding: 1.2rem;
+      border-radius: 10px;
+      margin-top: 1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.8rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      color: var(--primary);
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h2 {
+      color: var(--primary);
+      font-size: 1.32rem;
+      margin-bottom: 0.85rem;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 0.45rem;
+    }
+
+    .card h3 {
+      color: var(--secondary);
+      font-size: 1.08rem;
+      margin: 1.1rem 0 0.5rem;
+    }
+
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .lesson-item {
+      background: #f8fafc;
+      padding: 0.95rem;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid var(--primary-light);
+    }
+
+    /* Formula Boxes */
+    .formula-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 1rem;
+      margin: 0.7rem 0;
+    }
+
+    .formula-box p {
+      margin-bottom: 0.4rem;
+      font-size: 0.95rem;
+    }
+
+    .tag {
+      display: inline-block;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.12rem 0.45rem;
+      border-radius: 4px;
+      margin-right: 0.4rem;
+    }
+
+    .tag-pos { background: #dcfce7; color: #166534; }
+    .tag-neg { background: #fee2e2; color: #991b1b; }
+    .tag-int { background: #fef3c7; color: #92400e; }
+
+    ul.example-list {
+      margin-left: 1.3rem;
+      margin-top: 0.5rem;
+    }
+
+    ul.example-list li {
+      margin-bottom: 0.4rem;
+    }
+
+    .toggle-ex-btn {
+      background: #e2e8f0;
+      color: var(--text);
+      border: none;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 0.4rem;
+    }
+
+    /* Search & Vocabulary Table */
+    .search-bar {
+      width: 100%;
+      padding: 0.65rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 0.7rem 0.85rem;
+      text-align: left;
+    }
+
+    th {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    /* Quiz Styling */
+    .quiz-progress {
+      background: #e2e8f0;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      margin-bottom: 1.2rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .quiz-question {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem;
+      margin-bottom: 1.1rem;
+      background: #ffffff;
+    }
+
+    .quiz-unit-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: #dbeafe;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 0.45rem;
+    }
+
+    .quiz-question p {
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .options label {
+      display: block;
+      padding: 0.55rem 0.8rem;
+      margin-bottom: 0.45rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .options label:hover {
+      background: #f1f5f9;
+    }
+
+    .options input[type="radio"] {
+      margin-right: 0.6rem;
+    }
+
+    .feedback {
+      margin-top: 0.55rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .correct-ans { color: var(--success); }
+    .wrong-ans { color: var(--danger); }
+
+    .btn-action {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.7rem 1.35rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-right: 0.6rem;
+      margin-top: 0.4rem;
+    }
+
+    .btn-action:hover {
+      background: #172554;
+    }
+
+    .btn-secondary {
+      background: #64748b;
+    }
+
+    .btn-secondary:hover {
+      background: #475569;
+    }
+
+    #score-board {
+      margin-top: 1.3rem;
+      padding: 1.2rem;
+      border-radius: 10px;
+      background: #eff6ff;
+      border: 2px solid var(--primary-light);
+      display: none;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="logo">📘 English Wajib Study Guide</div>
+      <nav id="main-nav">
+        <button type="button" class="nav-btn active" data-target="home">Home</button>
+        <button type="button" class="nav-btn" data-target="unit1">Unit 1: Outstanding People</button>
+        <button type="button" class="nav-btn" data-target="unit2">Unit 2: Survival</button>
+        <button type="button" class="nav-btn" data-target="quiz">Interactive Quiz (10 Qs)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME SECTION -->
+    <section id="home" class="tab-section active">
+      <div class="hero">
+        <span class="hero-badge">Bahasa Inggris Wajib — Interactive Digital Study Guide</span>
+        <h1>Unit 1 & Unit 2 Learning Portal</h1>
+        <p>
+          Explore complete grammar formulas, searchable vocabulary lists, and an interactive self-assessment quiz based on <strong>Unit 1 (Outstanding People)</strong> and <strong>Unit 2 (Survival)</strong>.
+        </p>
+
+        <div class="identity-box">
+          <div class="identity-item">
+            <strong>Subject</strong>
+            <span>Bahasa Inggris Wajib</span>
+          </div>
+          <div class="identity-item">
+            <strong>Class</strong>
+            <span id="display-class">XI-2</span>
+          </div>
+          <div class="identity-item">
+            <strong>Group / Student Name(s)</strong>
+            <span id="display-name">Guslan Parningotan Siregar</span>
+          </div>
+        </div>
+
+        <button type="button" class="edit-identity-btn" id="toggle-edit-btn">✏️ Edit Class & Student Name(s)</button>
+
+        <!-- FORM EDIT IDENTITAS LANGSUNG DI WEB -->
+        <div id="edit-identity-panel">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="input-class">Class (Kelas):</label>
+              <input type="text" id="input-class" placeholder="e.g., XI-2" />
+            </div>
+            <div class="form-group">
+              <label for="input-name">Group / Student Name(s):</label>
+              <input type="text" id="input-name" placeholder="Enter student or group names..." />
+            </div>
+          </div>
+          <button type="button" class="btn-action" id="save-identity-btn">Save Changes</button>
+          <button type="button" class="btn-action btn-secondary" id="cancel-edit-btn">Cancel</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Interactive Features & Unit Overview</h2>
+        <div class="lesson-grid">
+          <div class="lesson-item">
+            <strong>Unit 1: Outstanding People</strong>
+            <p style="font-size:0.9rem; margin-top:0.3rem;">Discussing admirable people, challenges, Review of Tenses, Subject/Object Questions, Character Adjectives, and Wordpower <em>make</em>.</p>
+          </div>
+          <div class="lesson-item">
+            <strong>Unit 2: Survival</strong>
+            <p style="font-size:0.9rem; margin-top:0.3rem;">Coping with natural disasters & dangerous situations, Narrative Tenses, Future Time Clauses & Conditionals, and Wordpower <em>face</em>.</p>
+          </div>
+          <div class="lesson-item">
+            <strong>Interactive Study Tools</strong>
+            <p style="font-size:0.9rem; margin-top:0.3rem;">Includes live vocabulary search filters, collapsible grammar examples, editable student profile, and a 10-question auto-graded quiz.</p>
+          </div>
+        </div>
+        <div style="margin-top: 1.2rem;">
+          <button type="button" class="btn-action jump-btn" data-target="unit1">Open Unit 1 →</button>
+          <button type="button" class="btn-action jump-btn" style="background: var(--secondary);" data-target="unit2">Open Unit 2 →</button>
+          <button type="button" class="btn-action jump-btn" style="background: #334155;" data-target="quiz">Take Quiz →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIT 1 SECTION -->
+    <section id="unit1" class="tab-section">
+      <div class="card">
+        <h2>Unit 1: Outstanding People — Topic & Theme Overview</h2>
+        <p>
+          <strong>Unit 1</strong> focuses on inspiring and remarkable individuals, personal challenges, and achievements. Through lessons <strong>1A–1D</strong>, students learn to discuss meeting famous or admirable people, describe obstacles and perseverance, explain processes while checking understanding, and write a structured article.
+        </p>
+        <div class="lesson-grid">
+          <div class="lesson-item"><strong>1A:</strong> Discuss people you admire (Character adjectives)</div>
+          <div class="lesson-item"><strong>1B:</strong> Discuss a challenge (Trying and succeeding)</div>
+          <div class="lesson-item"><strong>1C:</strong> Explain what to do & check understanding</div>
+          <div class="lesson-item"><strong>1D:</strong> Write an article & Wordpower <em>make</em></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Grammar Focus — Unit 1</h2>
+
+        <h3>1. Review of Tenses (Present Simple, Present Continuous, Past Simple, Present Perfect)</h3>
+        <p><strong>Usage & Time Markers:</strong> Used to distinguish general habits/facts (<em>always, usually, every day</em>), ongoing actions (<em>now, at the moment</em>), completed past events (<em>yesterday, in 2020, ago</em>), and past actions connected to the present (<em>ever, never, already, yet, since, for</em>).</p>
+        <div class="formula-box">
+          <p><span class="tag tag-pos">+</span> <strong>Affirmative:</strong> S + V1(-s/es) | S + am/is/are + V-ing | S + V2 | S + have/has + V3</p>
+          <p><span class="tag tag-neg">-</span> <strong>Negative:</strong> S + do/does not + V1 | S + am/is/are not + V-ing | S + did not + V1 | S + have/has not + V3</p>
+          <p><span class="tag tag-int">?</span> <strong>Interrogative:</strong> Do/Does + S + V1? | Am/Is/Are + S + V-ing? | Did + S + V1? | Have/Has + S + V3?</p>
+        </div>
+        <button type="button" class="toggle-ex-btn" onclick="toggleExamples('u1-ex1', this)">Hide Examples</button>
+        <ul class="example-list" id="u1-ex1">
+          <li><em>(Present Simple)</em> An inspiring leader <strong>always listens</strong> carefully to their team members.</li>
+          <li><em>(Past Simple)</em> She <strong>overcame</strong> severe stage fright when she <strong>delivered</strong> her first speech in 2023.</li>
+          <li><em>(Present Perfect)</em> Our community mentor <strong>has helped</strong> dozens of students achieve their goals since 2021.</li>
+        </ul>
+
+        <h3>2. Questions (Subject vs. Object Questions & Indirect Questions)</h3>
+        <p><strong>Usage Rules:</strong> Object questions use auxiliary verbs (<em>do, does, did, have</em>), whereas subject questions omit the auxiliary verb because the question word (<em>Who/What</em>) acts as the subject. Indirect questions use polite openings (<em>Could you tell me..., Do you know...</em>) followed by statement word order.</p>
+        <div class="formula-box">
+          <p><span class="tag tag-pos">Object Q</span> Question Word + Auxiliary + Subject + Main Verb?</p>
+          <p><span class="tag tag-neg">Subject Q</span> Who / What + Main Verb (conjugated) + Object?</p>
+          <p><span class="tag tag-int">Indirect Q</span> Polite Phrase + Question Word / if + Subject + Verb?</p>
+        </div>
+        <button type="button" class="toggle-ex-btn" onclick="toggleExamples('u1-ex2', this)">Hide Examples</button>
+        <ul class="example-list" id="u1-ex2">
+          <li><em>(Object Question)</em> <strong>Who did you admire</strong> most during your high school years?</li>
+          <li><em>(Subject Question)</em> <strong>Who inspired</strong> you to pursue a career in medical research?</li>
+          <li><em>(Indirect Question)</em> <strong>Could you tell me how she managed</strong> to complete the marathon despite the rain?</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Key Vocabulary — Unit 1 (Interactive Search)</h2>
+        <input type="text" class="search-bar" placeholder="🔍 Search Unit 1 vocabulary or meaning (e.g., determined, give up, make)..." onkeyup="filterTable('u1-table', this.value)" />
+        <div class="table-wrapper">
+          <table id="u1-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Vocabulary / Phrase</th>
+                <th>Meaning</th>
+                <th>Context Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td><strong>determined</strong> (adj)</td>
+                <td>Having a strong desire to do something and not letting anything stop you</td>
+                <td>She was <strong>determined</strong> to finish her engineering degree with honors.</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><strong>inspiring</strong> (adj)</td>
+                <td>Encouraging others to feel confident and want to achieve something</td>
+                <td>His speech about overcoming adversity was truly <strong>inspiring</strong>.</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><strong>stubborn</strong> (adj)</td>
+                <td>Refusing to change your opinion or decision even when wrong</td>
+                <td>He is too <strong>stubborn</strong> to admit that his initial plan failed.</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td><strong>arrogant</strong> (adj)</td>
+                <td>Behaving as if you are better or more important than other people</td>
+                <td>Despite winning the championship, the athlete was never <strong>arrogant</strong>.</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td><strong>naive</strong> (adj)</td>
+                <td>Lacking experience or wisdom; too willing to believe others</td>
+                <td>It would be <strong>naive</strong> to think that success happens overnight without hard work.</td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td><strong>loyal</strong> (adj)</td>
+                <td>Always supporting a person, team, or organization</td>
+                <td>True friends remain <strong>loyal</strong> even during difficult times.</td>
+              </tr>
+              <tr>
+                <td>7</td>
+                <td><strong>sensitive</strong> (adj)</td>
+                <td>Easily upset or able to understand other people's feelings</td>
+                <td>A good counselor must be <strong>sensitive</strong> to the emotions of others.</td>
+              </tr>
+              <tr>
+                <td>8</td>
+                <td><strong>give up</strong> (phrasal verb)</td>
+                <td>Stop trying to do something before finishing it</td>
+                <td>Even after failing twice, she refused to <strong>give up</strong> on her dream.</td>
+              </tr>
+              <tr>
+                <td>9</td>
+                <td><strong>keep it up</strong> (phrase)</td>
+                <td>Continue doing something at the same high standard</td>
+                <td>Your English pronunciation has improved rapidly—<strong>keep it up</strong>!</td>
+              </tr>
+              <tr>
+                <td>10</td>
+                <td><strong>work out</strong> (phrasal verb)</td>
+                <td>Develop in a successful or satisfactory way</td>
+                <td>We worried about the schedule, but everything <strong>worked out</strong> fine in the end.</td>
+              </tr>
+              <tr>
+                <td>11</td>
+                <td><strong>make a difference</strong> (idiom)</td>
+                <td>Have a significant positive effect on a person or situation</td>
+                <td>Volunteering at the local shelter really <strong>makes a difference</strong> in our town.</td>
+              </tr>
+              <tr>
+                <td>12</td>
+                <td><strong>make up your mind</strong> (idiom)</td>
+                <td>Make a firm decision about something</td>
+                <td>You need to <strong>make up your mind</strong> about which university to apply to.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIT 2 SECTION -->
+    <section id="unit2" class="tab-section">
+      <div class="card">
+        <h2>Unit 2: Survival — Topic & Theme Overview</h2>
+        <p>
+          <strong>Unit 2</strong> explores how humans cope with natural disasters, emergencies, and dangerous situations in nature or daily life. Through lessons <strong>2A–2D</strong>, students practice narrating dramatic survival stories, giving safety advice, using question tags and compliments, and writing clear safety guidelines in a leaflet.
+        </p>
+        <div class="lesson-grid">
+          <div class="lesson-item"><strong>2A:</strong> Discuss dangerous situations (Expressions with <em>get</em>)</div>
+          <div class="lesson-item"><strong>2B:</strong> Give advice on avoiding danger (Animals & environment)</div>
+          <div class="lesson-item"><strong>2C:</strong> Give and respond to compliments (Question tags)</div>
+          <div class="lesson-item"><strong>2D:</strong> Write guidelines in a leaflet & Wordpower <em>face</em></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Grammar Focus — Unit 2</h2>
+
+        <h3>1. Narrative Tenses (Past Simple, Past Continuous, Past Perfect)</h3>
+        <p><strong>Usage & Time Markers:</strong> Used together to tell stories about past events. <em>Past Continuous</em> sets the background scene (<em>while, as</em>), <em>Past Simple</em> describes main completed actions (<em>when, suddenly, then</em>), and <em>Past Perfect</em> describes an action that happened earlier than another past event (<em>before, after, by the time</em>).</p>
+        <div class="formula-box">
+          <p><span class="tag tag-pos">+</span> <strong>Affirmative:</strong> S + V2 (Past Simple) | S + was/were + V-ing (Past Cont.) | S + had + V3 (Past Perfect)</p>
+          <p><span class="tag tag-neg">-</span> <strong>Negative:</strong> S + did not + V1 | S + was/were not + V-ing | S + had not + V3</p>
+          <p><span class="tag tag-int">?</span> <strong>Interrogative:</strong> Did + S + V1? | Was/Were + S + V-ing? | Had + S + V3?</p>
+        </div>
+        <button type="button" class="toggle-ex-btn" onclick="toggleExamples('u2-ex1', this)">Hide Examples</button>
+        <ul class="example-list" id="u2-ex1">
+          <li>The hikers <strong>were walking</strong> along the ridge when a sudden snowstorm <strong>hit</strong> the mountain.</li>
+          <li>By the time the rescue helicopter <strong>arrived</strong>, the climbers <strong>had already built</strong> an emergency shelter.</li>
+          <li>They <strong>did not panic</strong> because they <strong>had packed</strong> extra food and thermal blankets.</li>
+        </ul>
+
+        <h3>2. Future Time Clauses & First Conditional</h3>
+        <p><strong>Usage & Time Markers:</strong> In sentences referring to future possibilities or warnings, use the <strong>Present Simple</strong> (NOT <em>will</em>) after time conjunctions (<em>when, as soon as, before, after, until, unless</em>) and in the <em>if</em>-clause. Use <em>will / won't / imperative</em> in the main clause.</p>
+        <div class="formula-box">
+          <p><span class="tag tag-pos">+</span> <strong>Affirmative:</strong> If / When / As soon as + S + V1(-s/es), S + will + V1 (or Imperative)</p>
+          <p><span class="tag tag-neg">-</span> <strong>Negative:</strong> Unless + S + V1(-s/es), S + won't + V1</p>
+          <p><span class="tag tag-int">?</span> <strong>Interrogative:</strong> What will + S + do + if / when + S + V1(-s/es)?</p>
+        </div>
+        <button type="button" class="toggle-ex-btn" onclick="toggleExamples('u2-ex2', this)">Hide Examples</button>
+        <ul class="example-list" id="u2-ex2">
+          <li><strong>As soon as</strong> the earthquake tremors <strong>stop</strong>, <strong>move</strong> calmly to an open area away from buildings.</li>
+          <li><strong>Unless</strong> campers <strong>store</strong> their food properly, wild bears <strong>will approach</strong> the campsite at night.</li>
+          <li>What <strong>will you do if</strong> your phone battery <strong>dies</strong> while you are hiking in the forest?</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Key Vocabulary — Unit 2 (Interactive Search)</h2>
+        <input type="text" class="search-bar" placeholder="🔍 Search Unit 2 vocabulary or meaning (e.g., get lost, habitat, face)..." onkeyup="filterTable('u2-table', this.value)" />
+        <div class="table-wrapper">
+          <table id="u2-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Vocabulary / Phrase</th>
+                <th>Meaning</th>
+                <th>Context Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td><strong>get lost</strong> (phrase)</td>
+                <td>Not know where you are or how to find your way</td>
+                <td>Always carry a compass and map so you do not <strong>get lost</strong> in the jungle.</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><strong>get swept away</strong> (phrase)</td>
+                <td>Be carried away forcefully by moving water or wind</td>
+                <td>Never try to drive across a flooded road, or your car could <strong>get swept away</strong>.</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><strong>get bitten / stung</strong> (phrase)</td>
+                <td>Be injured by an animal's teeth or an insect's stinger</td>
+                <td>Wear long sleeves in the forest to avoid <strong>getting bitten</strong> by mosquitoes.</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td><strong>get over</strong> (phrasal verb)</td>
+                <td>Recover from a shock, illness, or frightening experience</td>
+                <td>It took the survivors several weeks to <strong>get over</strong> the trauma of the avalanche.</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td><strong>get hold of</strong> (phrase)</td>
+                <td>Manage to find, obtain, or contact someone/something</td>
+                <td>During a power outage, it can be hard to <strong>get hold of</strong> emergency services.</td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td><strong>endangered species</strong> (noun)</td>
+                <td>Types of animals or plants at risk of disappearing forever</td>
+                <td>The Sumatran tiger is an <strong>endangered species</strong> protected by conservation laws.</td>
+              </tr>
+              <tr>
+                <td>7</td>
+                <td><strong>natural habitat</strong> (noun)</td>
+                <td>The environment where an animal or plant normally lives</td>
+                <td>Deforestation destroys the <strong>natural habitat</strong> of thousands of forest creatures.</td>
+              </tr>
+              <tr>
+                <td>8</td>
+                <td><strong>extinct</strong> (adj)</td>
+                <td>No longer existing anywhere on Earth</td>
+                <td>Scientists warn that many marine animals could become <strong>extinct</strong> due to pollution.</td>
+              </tr>
+              <tr>
+                <td>9</td>
+                <td><strong>hunt</strong> (verb)</td>
+                <td>Chase and kill wild animals for food or sport</td>
+                <td>Predators usually <strong>hunt</strong> at dawn or dusk when visibility is low.</td>
+              </tr>
+              <tr>
+                <td>10</td>
+                <td><strong>protected area</strong> (noun)</td>
+                <td>A region of land or sea guarded to preserve wildlife and nature</td>
+                <td>Camping without a permit is strictly prohibited inside this <strong>protected area</strong>.</td>
+              </tr>
+              <tr>
+                <td>11</td>
+                <td><strong>face a challenge / danger</strong> (collocation)</td>
+                <td>Confront and deal with a difficult or risky situation</td>
+                <td>Rescue workers <strong>face danger</strong> every time they enter a collapsed building.</td>
+              </tr>
+              <tr>
+                <td>12</td>
+                <td><strong>face the fact(
